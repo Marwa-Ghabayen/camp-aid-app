@@ -1,22 +1,29 @@
 import { Component, StrictMode, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
-import { supabaseConfigured } from './lib/supabase';
+import { getConfigIssues, supabaseConfigured } from './lib/supabase';
 import './index.css';
 
 function ConfigError() {
+  const issues = getConfigIssues();
   return (
     <div dir="rtl" className="min-h-screen flex items-center justify-center p-4 bg-slate-100">
-      <div className="max-w-md w-full bg-white rounded-2xl shadow p-6 space-y-3">
-        <h1 className="text-xl font-extrabold text-red-700">إعدادات الاتصال ناقصة</h1>
+      <div className="max-w-md w-full bg-white rounded-2xl shadow p-6 space-y-4">
+        <h1 className="text-xl font-extrabold text-red-700">إعدادات الاتصال غير صحيحة</h1>
         <p className="leading-7">
-          الموقع يعمل، لكنه لا يعرف عنوان قاعدة البيانات. أضف المتغيرين التاليين في إعدادات
-          Vercel (Settings ← Environment Variables) ثم اعمل Redeploy:
+          الموقع يعمل، لكن المتغيرات التالية في هذا النشر فيها مشكلة. صحّحها في Vercel
+          (Settings ← Environment Variables) ثم اعمل Redeploy:
         </p>
-        <pre dir="ltr" className="bg-slate-100 rounded-lg p-3 text-sm overflow-x-auto">
-{`VITE_SUPABASE_URL
-VITE_SUPABASE_ANON_KEY`}
-        </pre>
+        <ul className="space-y-3">
+          {issues.map((issue) => (
+            <li key={issue.variable} className="bg-slate-100 rounded-lg p-3">
+              <code dir="ltr" className="block text-sm font-bold">
+                {issue.variable}
+              </code>
+              <span className="block mt-1 leading-7">{issue.message}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
