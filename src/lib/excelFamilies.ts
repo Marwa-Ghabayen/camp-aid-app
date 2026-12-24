@@ -273,8 +273,8 @@ export function exportFamiliesToCsv(families: Family[]): void {
     ].map((v) => `"${String(v).replace(/"/g, '""')}"`);
     lines.push(vals.join(','));
   }
-  const blob = new Blob(['﻿' + lines.join('
-')], { type: 'text/csv;charset=utf-8;' });
+const csvWithBom = '\uFEFF' + lines.join('\n');
+  const blob = new Blob([csvWithBom], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
