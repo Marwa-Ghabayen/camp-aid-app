@@ -1,0 +1,11 @@
+{
+  "name": "مخيم رشاد الشوا - توزيع المساعدات",
+  "short_name": "مخيم رشاد الشوا",
+  "start_url": "/",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#f1f5f9",
+  "theme_color": "#047857",
+  "icons": []
+}
