@@ -41,7 +41,7 @@ export type AidCategory =
   | 'other';
 
 export const ROLE_LABELS: Record<UserRole, string> = {
-  admin: 'مندوب (صلاحيات كاملة)',
+  admin: ' (صلاحيات كاملة)',
   assistant: 'مساعد (إضافة وتعديل العائلات)',
   viewer: 'مشاهد (قراءة فقط)',
 };
